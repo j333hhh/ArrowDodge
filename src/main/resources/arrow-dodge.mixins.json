@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.arrowdodge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "client-arrow-dodge-refmap.json",
+  "client": [
+    "GuiMixin",
+    "KeyboardInputMixin",
+    "ClientInputAccessor",
+    "MultiplayerScreenMixin",
+    "LocalPlayerViewMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

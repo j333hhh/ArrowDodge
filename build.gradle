@@ -1,0 +1,82 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    // MaLiLib 与 ModMenu 使用本地 jar（与用户环境一致）
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    // 启用传统 Mixin 注解处理器，确保生成 refmap（1.21.11 混淆环境必需）
+    mixin {
+        useLegacyMixinAp = true
+    }
+
+    mods {
+        "arrow-dodge" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // MaLiLib（配置系统）- 与用户环境一致的 0.27.20 (MC 1.21.11)
+    modImplementation files("libs/malilib-fabric-1.21.11-0.27.20.jar")
+
+    // ModMenu（可选依赖）- 仅在编译期需要，运行时由用户自行安装
+    modCompileOnly files("libs/modmenu-17.0.1.jar")
+
+}
+
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+    // 内嵌 xz 压缩库（7z LZMA2 必需，MC 运行时未自带）。
+    // xz 是纯 Java 库，不含 Minecraft 映射符号，直接合并 class 即可。
+    from(zipTree("libs/xz-1.10.jar")) {
+        exclude 'META-INF/**'
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            from components.java
+        }
+    }
+}

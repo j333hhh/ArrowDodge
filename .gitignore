@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# Minecraft 运行环境
+run/
+runs/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时 / 备份 / 日志
+*.tmp
+*.bak
+*.old
+*.orig
+*~
+*.log
+
+# 注意：libs/ 下的本地依赖 jar（malilib / modmenu / xz）是构建必需的，需随源码提交

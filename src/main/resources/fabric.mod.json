@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "arrow-dodge",
+  "version": "${version}",
+  "name": "Arrow Dodge Assistant",
+  "description": "预测来袭投掷物（箭/弓/弩），动作栏提示预计扣血、屏幕边缘/圆点提示建议躲避方向；鞘翅辅助瞄准、烟花自动变轨、自动躲避。配置由 MaLiLib 驱动。",
+  "authors": [
+    "ArrowDodge"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.arrowdodge.ArrowDodgeClient"
+    ],
+    "modmenu": [
+      "com.arrowdodge.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "arrow-dodge.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=1.21.11 <1.22",
+    "java": ">=21",
+    "fabric-api": "*",
+    "malilib": ">=0.27.0"
+  },
+  "suggests": {
+    "modmenu": ">=17.0.1"
+  }
+}

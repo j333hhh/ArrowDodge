@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#1a1a1a;color:#e8e8e8;
+  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.win{width:920px;border:3px solid #000;background:#c6c6c6;box-shadow:0 0 0 2px #555,0 12px 40px #000a}
+.title{background:linear-gradient(#4a4a4a,#2f2f2f);color:#fff;padding:8px 12px;font-size:15px;
+  border-bottom:2px solid #000;display:flex;justify-content:space-between;align-items:center}
+.title .x{color:#aaa;font-weight:bold}
+.tabs{display:flex;background:#8a8a8a;padding:4px 4px 0;gap:2px;border-bottom:2px solid #000}
+.tab{padding:6px 18px;background:#9a9a9a;color:#1a1a1a;font-size:13px;
+  border:1px solid #555;border-bottom:none;border-radius:3px 3px 0 0}
+.tab.sel{background:#c6c6c6;font-weight:bold;position:relative;top:1px;padding-bottom:7px}
+.tabdesc{background:#b8b8b8;color:#333;font-size:12px;padding:5px 12px;border-bottom:1px solid #888}
+.list{overflow:visible;background:#c6c6c6;padding:4px 8px}
+.row{display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:3px 8px;
+  border-bottom:1px solid #b0b0b0}
+.row:nth-child(even){background:#d0d0d0}
+.label{max-width:660px}
+.name{font-size:13px;color:#101010;font-weight:500}
+.desc{font-size:11px;color:#555;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:640px}
+.rng{color:#777;margin-left:6px}
+.group{background:#2f6f9f;color:#fff;font-size:12px;padding:3px 8px;margin:6px -8px 2px}
+.group-tag{font-weight:bold;letter-spacing:1px}
+.ctl{min-width:120px;display:flex;justify-content:flex-end}
+.toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:3px;border:1px solid #555}
+.toggle.on{background:#3a7d3a;color:#fff;border-color:#2a5a2a}
+.toggle.off{background:#8f8f8f;color:#222}
+.toggle i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.num,.enum,.key{font-size:12px;background:#e8e8e8;color:#111;border:1px solid #777;
+  border-radius:3px;padding:3px 12px;min-width:70px;text-align:center}
+.enum b{color:#666}
+.color{display:inline-flex;align-items:center;gap:6px;font-size:11px;background:#e8e8e8;
+  color:#111;border:1px solid #777;border-radius:3px;padding:2px 8px}
+.color i{width:14px;height:14px;border:1px solid #333;border-radius:2px}
+.key{font-family:monospace}
+.footer{background:#9a9a9a;padding:7px 10px;border-top:2px solid #000;display:flex;
+  justify-content:space-between;font-size:12px;color:#222}
+.btn{background:linear-gradient(#e0e0e0,#b8b8b8);border:1px solid #555;border-radius:3px;
+  padding:5px 16px;color:#111;font-size:12px}
+</style></head><body>
+<div class="win">
+  <div class="title"><span>⚔ 箭矢躲避助手 - 配置　[ 热键 ]</span><span class="x">✕</span></div>
+  <div class="tabs"><div class="tab ">显示</div><div class="tab ">检测</div><div class="tab ">辅助</div><div class="tab ">飞行日志</div><div class="tab sel">热键</div></div>
+  <div class="tabdesc">▸ 打开界面与功能切换快捷键</div>
+  <div class="list"><div class="group"><span class="group-tag">配置项</span></div><div class="row" title="打开本模组配置界面（MaLiLib GUI）"><div class="label"><div class="name">打开配置</div><div class="desc">打开本模组配置界面（MaLiLib GUI）</div></div><div class="ctl"><span class="key">R,C</span></div></div><div class="row" title="切换自动躲避开关"><div class="label"><div class="name">切换自动躲避</div><div class="desc">切换自动躲避开关</div></div><div class="ctl"><span class="key">未绑定</span></div></div></div>
+  <div class="footer"><span>MaLiLib 配置 · Arrow Dodge v1.6.1 · MC 1.21.11</span>
+    <span><span class="btn">完成</span>　<span class="btn">重置</span></span></div>
+</div></body></html>
